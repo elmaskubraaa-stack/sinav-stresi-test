@@ -1,0 +1,37 @@
+function sonuc() {
+  let toplam = 0;
+
+  for (let i = 0; i < 10; i++) {
+    let secim = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!secim) {
+      alert("Lütfen tüm soruları cevapla.");
+      return;
+    }
+    toplam += parseInt(secim.value);
+  }
+
+  document.getElementById("test").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  let level = document.getElementById("level");
+  let message = document.getElementById("message");
+
+  if (toplam <= 15) {
+    level.innerText = "🌿 Düşük Stres";
+    message.innerText = "Gayet iyisin. Bu sınavın üstesinden gelebilirsin.";
+  } else if (toplam <= 30) {
+    level.innerText = "🌤️ Orta Stres";
+    message.innerText = "Biraz zorlanıyor olabilirsin, ama güçlü kalabilirsin!";
+  } else {
+    level.innerText = "🌧️ Yüksek Stres";
+    message.innerText = "Bu zor bir dönem olabilir; derin bir nefes al ve kendine güven.";
+  }
+
+  // YouTube müzik embed
+  const youtubePlayer = document.getElementById("youtubePlayer");
+
+  // İki videoyu art arda çalacak şekilde embed playlist oluştur
+  // Video ID’leri: Cxu7nNRyhd4 ve IYd1-cPwQCk
+  youtubePlayer.src =
+    "https://www.youtube.com/embed/Cxu7nNRyhd4?playlist=IYd1-cPwQCk&autoplay=1";
+}

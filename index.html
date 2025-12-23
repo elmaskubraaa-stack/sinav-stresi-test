@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sınav Stresi Testi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Sınav Stresi Testi 🎓</h1>
+<p class="subtitle">Son sınav dönemini düşünerek cevapla</p>
+
+<div id="test">
+
+<script>
+const questions = [
+ "Sınavlar seni ne kadar kaygılandırıyor?",
+ "Sınav düşüncesi uykunu etkiliyor mu?",
+ "Sınavda bildiklerini unutacağından korkuyor musun?",
+ "Sınav sonuçları özgüvenini etkiliyor mu?",
+ "Sınav döneminde kendine zaman ayıramıyor musun?",
+ "Sınavlar hayatının merkezindeymiş gibi geliyor mu?",
+ "Sınav yaklaştıkça motivasyonun düşüyor mu?",
+ "Sınavlar yüzünden sürekli gergin hissediyor musun?",
+ "Başarısız olma düşüncesi seni zorluyor mu?",
+ "Sınav stresi günlük hayatını etkiliyor mu?"
+];
+
+for (let i = 0; i < 10; i++) {
+  document.write(`
+  <div class="q">
+    <p>${i+1}. ${questions[i]}</p>
+    <label><input type="radio" name="q${i}" value="0"> Hiç</label>
+    <label><input type="radio" name="q${i}" value="1"> Az</label>
+    <label><input type="radio" name="q${i}" value="2"> Orta</label>
+    <label><input type="radio" name="q${i}" value="3"> Çok</label>
+    <label><input type="radio" name="q${i}" value="4"> Aşırı</label>
+  </div>
+  `);
+}
+</script>
+
+<button onclick="sonuc()">Sonucu Gör</button>
+</div>
+
+<div id="result">
+  <h2 id="level"></h2>
+  <p id="message"></p>
+
+  <div class="music-box">
+    <h3>🎵 Müzik Kutusu</h3>
+    <iframe id="youtubePlayer"
+        width="100%" height="200"
+        src=""
+        title="YouTube müzik oynatıcı"
+        frameborder="0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+    <p>(Eğer otomatik başlamazsa, oynat butonuna basabilirsin.)</p>
+  </div>
+
+  <div class="breath">
+    <h3>🌬️ Rahatlama Tavsiyeleri</h3>
+    <ul>
+      <li>Pencereni açıp derin bir nefes al</li>
+      <li>Kısa bir yürüyüş yap</li>
+      <li>Bir bardak su iç</li>
+      <li>Gökyüzüne bak ve 2 dakika sakinleş</li>
+      <li>Sevdiğin bir şarkıyı dinle</li>
+    </ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
